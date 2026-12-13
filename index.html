@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبطال التكنولوجيا - مدرسة الرشاد النموذجية للبنين</title>
+  <!-- خط القاهرة العربي الواضح للمرحلة الابتدائية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            qatar: {
+              maroon: '#8A1538',
+              dark: '#630E27',
+              light: '#FDF2F5',
+              sky: '#0284C7',
+              gold: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tahoma', 'Arial', sans-serif;
+      background-color: #F4F7FB;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* تكبير الخط لدعم الفروق الفردية */
+    body.large-text {
+      font-size: 1.2rem;
+    }
+    body.large-text .q-title {
+      font-size: 1.65rem !important;
+      line-height: 2.3rem !important;
+    }
+    body.large-text .opt-label {
+      font-size: 1.35rem !important;
+    }
+
+    /* حركات تفاعلية مبهجة */
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.45s ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(2, 132, 199, 0); }
+    }
+    .selected-glow {
+      animation: pulseGlow 1.5s infinite;
+      border-color: #0284C7 !important;
+      background-color: #E0F2FE !important;
+    }
+
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px -5px rgba(2, 132, 199, 0.18);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* قصاصات الاحتفال */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- الترويسة التعليمية لمدرسة الرشاد النموذجية للبنين -->
+  <header class="bg-gradient-to-l from-qatar-maroon via-[#9E1B42] to-qatar-dark text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- الهوية والمدرسة -->
+      <div class="flex items-center gap-3">
+        <div class="bg-white/15 backdrop-blur-sm p-2 rounded-2xl border border-white/25 flex items-center justify-center">
+          <!-- أيقونة الحاسوب والريادة -->
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-300" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="8" width="36" height="24" rx="4" fill="#FFFFFF" stroke="#FBBF24" stroke-width="2.5"/>
+            <rect x="10" y="12" width="28" height="16" rx="2" fill="#0284C7"/>
+            <path d="M18 38H30M24 32V38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24 15L25.8 18.6L29.8 19.2L26.9 22L27.6 26L24 24.1L20.4 26L21.1 22L18.2 19.2L22.2 18.6L24 15Z" fill="#FDE047"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-2xl font-black tracking-tight">أبطال التكنولوجيا</h1>
+            <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">الحوسبة وتكنولوجيا المعلومات</span>
+          </div>
+          <p class="text-xs sm:text-sm text-rose-100 font-semibold">مدرسة الرشاد النموذجية للبنين • علم .. قيم .. مستقبل أفضل</p>
+        </div>
+      </div>
+
+      <!-- أدوات الدعم والنقاط -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- زر تكبير الخط -->
+        <button id="toggleFontBtn" onclick="toggleFontSize()" title="تكبير أو تصغير الخط"
+          class="bg-white/15 hover:bg-white/25 active:scale-95 transition px-3 py-2 rounded-xl border border-white/25 flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+          <span>أ+</span>
+          <span class="hidden sm:inline">حجم الخط</span>
+        </button>
+
+        <!-- زر كتم/تشغيل المؤثرات الصوتية -->
+        <button id="toggleSoundBtn" onclick="toggleSound()" title="تشغيل أو كتم الصوت"
+          class="bg-white/15 hover:bg-white/25 active:scale-95 transition p-2 rounded-xl border border-white/25 text-base">
+          🔊
+        </button>
+
+        <!-- عداد النجوم -->
+        <div class="bg-amber-400 text-slate-900 px-3 sm:px-4 py-1.5 rounded-2xl font-black flex items-center gap-1.5 shadow-inner">
+          <span class="text-lg">⭐</span>
+          <span id="scoreDisplay" class="text-base sm:text-lg">0</span>
+          <span class="text-xs font-bold opacity-80">/ 18</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- شريط التقدم العام -->
+    <div class="w-full bg-black/25 h-2.5">
+      <div id="globalProgressBar" class="bg-gradient-to-l from-amber-300 to-emerald-400 h-2.5 transition-all duration-500 rounded-l-full" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+    <!-- شاشة الترحيب (اختيارية بدون إلزام بالاسم، يبدأ الطالب بضغطة واحدة) -->
+    <section id="welcomeScreen" class="bg-white rounded-3xl card-shadow border-2 border-slate-100 p-6 sm:p-10 text-center animate-pop">
+      <div class="max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-rose-50 text-qatar-maroon px-4 py-1.5 rounded-full text-sm font-extrabold mb-4 border border-rose-200">
+          <span>🇶🇦</span>
+          <span>وزارة التربية والتعليم والتعليم العالي - دولة قطر</span>
+        </div>
+
+        <!-- رسم ترحيبي للطالب البطل -->
+        <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-b from-sky-100 to-blue-50 rounded-full flex items-center justify-center border-4 border-sky-200 shadow-md">
+          <svg class="w-24 h-24" viewBox="0 0 120 120" fill="none">
+            <!-- شاشة حاسوب مبتسمة -->
+            <rect x="22" y="22" width="76" height="54" rx="10" fill="#1E293B" stroke="#0284C7" stroke-width="4"/>
+            <rect x="30" y="30" width="60" height="38" rx="6" fill="#38BDF8"/>
+            <!-- عيون وابتسامة -->
+            <circle cx="48" cy="46" r="4" fill="#0F172A"/>
+            <circle cx="72" cy="46" r="4" fill="#0F172A"/>
+            <circle cx="49.5" cy="44.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="73.5" cy="44.5" r="1.5" fill="#FFFFFF"/>
+            <path d="M50 56C54 61 66 61 70 56" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- قاعدة -->
+            <rect x="52" y="76" width="16" height="12" fill="#64748B"/>
+            <rect x="38" y="86" width="44" height="8" rx="4" fill="#334155"/>
+            <!-- نجمات -->
+            <path d="M16 32L18 37L23 38L19 41L20 46L16 43L12 46L13 41L9 38L14 37L16 32Z" fill="#F59E0B"/>
+            <path d="M104 28L106 33L111 34L107 37L108 42L104 39L100 42L101 37L97 34L102 33L104 28Z" fill="#F59E0B"/>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-800 mb-3">أهلاً بك يا بطل التكنولوجيا! 🚀</h2>
+        <p class="text-slate-600 text-base sm:text-lg font-semibold mb-6 leading-relaxed">
+          هل أنت مستعد لمراجعة دروس <span class="text-qatar-maroon font-extrabold">الحوسبة وتكنولوجيا المعلومات</span>؟<br/>
+          أمامك <span class="text-sky-600 font-extrabold">3 مراحل تفاعلية ممتعة</span> مليئة بالصور والتحديات الذكية!
+        </p>
+
+        <!-- بطاقات المراحل الثلاث -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7 text-right">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+            <div class="text-2xl mb-1">🎯 المرحلة 1</div>
+            <div class="font-extrabold text-sky-900">اختر الإجابة الصحيحة</div>
+            <div class="text-xs text-sky-700 font-semibold mt-1">8 أسئلة مصورة عن الأجهزة ومؤشر الفأرة</div>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+            <div class="text-2xl mb-1">🔗 المرحلة 2</div>
+            <div class="font-extrabold text-amber-900">صل العمود بالصورة</div>
+            <div class="text-xs text-amber-700 font-semibold mt-1">4 تحديات توصيل ذكية وسريعة</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <div class="text-2xl mb-1">🧩 المرحلة 3</div>
+            <div class="font-extrabold text-emerald-900">تحدي المؤشرات والبطاقات</div>
+            <div class="text-xs text-emerald-700 font-semibold mt-1">تحديد مؤشرات الفأرة ومكونات الحاسوب</div>
+          </div>
+        </div>
+
+        <!-- اسم اختياري تماماً -->
+        <div class="max-w-md mx-auto mb-6">
+          <label for="studentNameInput" class="block text-xs font-bold text-slate-500 mb-1.5">اسم البطل (اختياري - يمكنك البدء مباشرة بدون كتابة الاسم)</label>
+          <input id="studentNameInput" type="text" placeholder="اكتب اسمك هنا إذا أحببت..."
+            class="w-full text-center px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none font-bold text-slate-700 bg-slate-50" />
+        </div>
+
+        <button onclick="startQuiz()"
+          class="w-full sm:w-auto px-10 py-4 bg-gradient-to-l from-qatar-maroon to-[#B91C4A] hover:from-[#70102D] hover:to-qatar-maroon text-white text-xl font-black rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:scale-95 transition flex items-center justify-center gap-3 mx-auto">
+          <span>ابدأ التحدي الآن</span>
+          <span class="text-2xl">⚡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- منطقة التفاعل الرئيسية (تظهر عند البدء) -->
+    <div id="quizContainer" class="hidden space-y-5">
+
+      <!-- شريط التنقل بين المراحل الثلاث -->
+      <nav class="bg-white rounded-2xl p-2 card-shadow border border-slate-100 grid grid-cols-3 gap-2">
+        <button id="tabStage1" onclick="switchStage(1)"
+          class="py-2.5 px-2 sm:px-4 rounded-xl font-extrabold text-xs sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1.5">
+          <span>🎯 المرحلة 1: الاختيار</span>
+          <span id="badgeStage1" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0/8</span>
+        </button>
+        <button id="tabStage2" onclick="switchStage(2)"
+          class="py-2.5 px-2 sm:px-4 rounded-xl font-extrabold text-xs sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1.5">
+          <span>🔗 المرحلة 2: التوصيل</span>
+          <span id="badgeStage2" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0/4</span>
+        </button>
+        <button id="tabStage3" onclick="switchStage(3)"
+          class="py-2.5 px-2 sm:px-4 rounded-xl font-extrabold text-xs sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1.5">
+          <span>🧩 المرحلة 3: المؤشرات والبطاقات</span>
+          <span id="badgeStage3" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0/6</span>
+        </button>
+      </nav>
+
+      <!-- ========================================================= -->
+      <!-- المرحلة الأولى: اختر الإجابة الصحيحة (8 أسئلة) -->
+      <!-- ========================================================= -->
+      <section id="stage1Section" class="space-y-5">
+        <!-- شريط أرقام الأسئلة الثمانية لسهولة التنقل ودعم الفروق الفردية -->
+        <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-extrabold text-slate-600 px-2">اختر رقم السؤال:</span>
+          <div id="mcqDotsContainer" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- بطاقة السؤال الحالي -->
+        <div id="mcqCard" class="bg-white rounded-3xl card-shadow border-2 border-slate-100 p-5 sm:p-8 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span id="mcqNumberBadge" class="w-11 h-11 rounded-2xl bg-qatar-maroon text-white font-black text-xl flex items-center justify-center shadow">1</span>
+              <div>
+                <span class="text-xs font-bold text-sky-600 block">اختر الإجابة الصحيحة بوضع علامة (✔)</span>
+                <h3 id="mcqQuestionText" class="q-title text-xl sm:text-2xl font-black text-slate-800">نص السؤال</h3>
+              </div>
+            </div>
+
+            <!-- زر الاستماع للسؤال (دعم القراءة) -->
+            <button onclick="speakCurrentMcq()" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 active:scale-95 transition">
+              <span>🗣️</span>
+              <span>استمع للسؤال</span>
+            </button>
+          </div>
+
+          <!-- خيارات الإجابة الثلاثة (A, B, C) -->
+          <div id="mcqOptionsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5"></div>
+
+          <!-- صندوق التغذية الراجعة الفورية -->
+          <div id="mcqFeedbackBox" class="hidden mt-6 p-4 rounded-2xl border-2 font-bold flex items-center justify-between gap-3"></div>
+
+          <!-- أزرار السابق والتالي -->
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <button id="prevMcqBtn" onclick="navigateMcq(-1)"
+              class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold disabled:opacity-40 transition">
+              → السؤال السابق
+            </button>
+            <button id="nextMcqBtn" onclick="navigateMcq(1)"
+              class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow transition">
+              السؤال التالي ←
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- المرحلة الثانية: صل بين العمود (A) بالصورة المناسبة من العمود (B) -->
+      <!-- ========================================================= -->
+      <section id="stage2Section" class="hidden bg-white rounded-3xl card-shadow border-2 border-slate-100 p-5 sm:p-8 animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">نشاط التوصيل التفاعلي</span>
+            <h3 class="q-title text-xl sm:text-2xl font-black text-slate-800 mt-2">صل بين العمود (A) بالصورة المناسبة من العمود (B)</h3>
+            <p class="text-sm text-slate-500 font-bold mt-1">اضغط على العبارة في العمود (A) ثم اضغط على الصورة المناسبة لها في العمود (B)</p>
+          </div>
+          <button onclick="speakText('صل بين العمود أ بالصورة المناسبة من العمود ب. اضغط على العبارة ثم اضغط على الصورة المناسبة لها.')"
+            class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5">
+            <span>🗣️</span>
+            <span>استمع للتعليمات</span>
+          </button>
+        </div>
+
+        <!-- رسالة التغذية الراجعة للتوصيل -->
+        <div id="matchFeedbackBox" class="hidden mb-5 p-3.5 rounded-2xl border-2 font-bold text-center"></div>
+
+        <!-- شبكة التوصيل (العمود A والعمود B) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- العمود A: العبارات -->
+          <div class="space-y-3">
+            <div class="text-center font-black text-lg text-qatar-maroon bg-rose-50 py-2 rounded-xl border border-rose-200">العمود (A) - الوصف</div>
+            <div id="matchColA" class="space-y-3"></div>
+          </div>
+
+          <!-- العمود B: الصور -->
+          <div class="space-y-3">
+            <div class="text-center font-black text-lg text-sky-800 bg-sky-50 py-2 rounded-xl border border-sky-200">العمود (B) - الصورة المناسبة</div>
+            <div id="matchColB" class="grid grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between">
+          <button onclick="switchStage(1)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold">
+            → العودة للمرحلة 1
+          </button>
+          <button onclick="switchStage(3)" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
+            الانتقال للمرحلة 3 ←
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- المرحلة الثالثة: الجزء A (مؤشرات الفأرة) والجزء B (بطاقات الأجهزة) -->
+      <!-- ========================================================= -->
+      <section id="stage3Section" class="hidden space-y-6 animate-pop">
+
+        <!-- الجزء A: أجب عن الأسئلة الآتية باختيار الصورة المناسبة -->
+        <div class="bg-white rounded-3xl card-shadow border-2 border-slate-100 p-5 sm:p-8">
+          <div class="flex items-center gap-2 mb-5 pb-3 border-b border-slate-100">
+            <span class="bg-qatar-maroon text-white font-black px-3 py-1 rounded-xl text-base">الجزء A</span>
+            <h3 class="q-title text-xl sm:text-2xl font-black text-slate-800">اختر الصورة المناسبة لشكل مؤشر الفأرة</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- سؤال A1 -->
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200">
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <p class="font-extrabold text-slate-800 text-base sm:text-lg">
+                  <span class="text-qatar-maroon font-black">1-</span> من أشكال مؤشر الفأرة ويظهر عند <span class="text-sky-700 underline">التحريك</span>.
+                </p>
+                <button onclick="speakText('من أشكال مؤشر الفأرة ويظهر عند التحريك')" class="text-sky-600 bg-white p-2 rounded-xl border border-slate-200 text-sm shrink-0">🗣️</button>
+              </div>
+              <div id="partA1Options" class="grid grid-cols-2 gap-3"></div>
+              <div id="partA1Feedback" class="hidden mt-3 p-2.5 rounded-xl text-sm font-bold text-center"></div>
+            </div>
+
+            <!-- سؤال A2 -->
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200">
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <p class="font-extrabold text-slate-800 text-base sm:text-lg">
+                  <span class="text-qatar-maroon font-black">2-</span> من أشكال مؤشر الفأرة ويظهر عند <span class="text-sky-700 underline">الانتقال من رابط صفحة إلى الصفحة نفسها</span>.
+                </p>
+                <button onclick="speakText('من أشكال مؤشر الفأرة ويظهر عند الانتقال من رابط صفحة إلى الصفحة نفسها')" class="text-sky-600 bg-white p-2 rounded-xl border border-slate-200 text-sm shrink-0">🗣️</button>
+              </div>
+              <div id="partA2Options" class="grid grid-cols-2 gap-3"></div>
+              <div id="partA2Feedback" class="hidden mt-3 p-2.5 rounded-xl text-sm font-bold text-center"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الجزء B: أكتب الرقم المناسب لبطاقات أسماء الأجهزة في المكان المناسب لصور الأجهزة -->
+        <div class="bg-white rounded-3xl card-shadow border-2 border-slate-100 p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="bg-sky-600 text-white font-black px-3 py-1 rounded-xl text-base">الجزء B</span>
+              <div>
+                <h3 class="q-title text-xl sm:text-2xl font-black text-slate-800">اختر الرقم المناسب لكل صورة جهاز</h3>
+                <p class="text-xs sm:text-sm text-slate-500 font-bold">اضغط على بطاقة اسم الجهاز المرقمة، ثم اضغط على الدائرة بجانب صورته</p>
+              </div>
+            </div>
+            <button onclick="speakText('اختر الرقم المناسب لبطاقات أسماء الأجهزة في المكان المناسب لصور الأجهزة الآتية')"
+              class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5">
+              <span>🗣️</span>
+              <span>استمع</span>
+            </button>
+          </div>
+
+          <div id="partBFeedback" class="hidden mb-4 p-3 rounded-2xl border-2 font-bold text-center"></div>
+
+          <!-- بطاقات الأرقام الأربعة -->
+          <div id="partBCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+
+          <!-- صور الأجهزة الأربعة كما في الورقة -->
+          <div id="partBImages" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- أزرار إنهاء المراجعة وعرض النتيجة -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="switchStage(2)" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 font-extrabold border border-slate-200 shadow-sm">
+            → العودة للمرحلة 2
+          </button>
+          <button onclick="showFinalSummary()"
+            class="px-8 py-3.5 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-lg font-black shadow-lg flex items-center gap-2 active:scale-95 transition">
+            <span>🏆 عرض النتيجة النهائية والشهادة</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- شاشة الملخص النهائي والشهادة التحفيزية -->
+    <!-- ========================================================= -->
+    <section id="summaryScreen" class="hidden bg-white rounded-3xl card-shadow border-2 border-amber-200 p-6 sm:p-10 text-center animate-pop">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-6xl mb-3">🏆</div>
+        <span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full text-sm font-black border border-amber-300">
+          مدرسة الرشاد النموذجية للبنين
+        </span>
+        <h2 id="summaryTitle" class="text-2xl sm:text-4xl font-black text-slate-800 mt-3 mb-2">أحسنت يا بطل التكنولوجيا!</h2>
+        <p id="summarySubtitle" class="text-slate-600 font-bold text-base sm:text-lg mb-6">لقد أتممت مراجعة الحوسبة وتكنولوجيا المعلومات بنجاح</p>
+
+        <!-- بطاقة النتيجة -->
+        <div class="bg-gradient-to-br from-rose-50 via-white to-sky-50 border-2 border-slate-200 rounded-3xl p-6 mb-6 shadow-inner">
+          <div class="text-sm font-extrabold text-slate-500 mb-1">مجموع النجوم التي حصلت عليها</div>
+          <div class="text-4xl sm:text-5xl font-black text-qatar-maroon my-2">
+            <span id="finalScoreText">18</span> <span class="text-2xl text-slate-400">/ 18</span> ⭐
+          </div>
+          <div id="finalStarsRow" class="flex justify-center gap-1 text-2xl my-2"></div>
+          <p id="encouragementMsg" class="text-emerald-700 font-extrabold text-base sm:text-lg mt-2"></p>
+        </div>
+
+        <!-- تفصيل المراحل -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">المرحلة 1 (الاختيار)</div>
+            <div id="sumStage1" class="text-xl font-black text-sky-700 mt-1">0 / 8</div>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">المرحلة 2 (التوصيل)</div>
+            <div id="sumStage2" class="text-xl font-black text-amber-600 mt-1">0 / 4</div>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">المرحلة 3 (المؤشرات والبطاقات)</div>
+            <div id="sumStage3" class="text-xl font-black text-emerald-600 mt-1">0 / 6</div>
+          </div>
+        </div>
+
+        <!-- أزرار الإجراءات -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="reviewAnswers()"
+            class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow transition">
+            🔍 مراجعة الأسئلة والإجابات
+          </button>
+          <button onclick="resetAllQuiz()"
+            class="px-6 py-3.5 rounded-2xl bg-qatar-maroon hover:bg-qatar-dark text-white font-extrabold shadow transition">
+            🔄 إعادة المحاولة من البداية
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="text-center py-4 text-xs sm:text-sm text-slate-500 font-bold">
+    مراجعة تفاعلية لمادة الحوسبة وتكنولوجيا المعلومات • مدرسة الرشاد النموذجية للبنين 🇶🇦
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- المنطق البرمجي والرسومات المتجهية (SVG) المطابقة للورقة -->
+  <!-- ========================================================= -->
+  <script>
+    // ==========================================
+    // 1. مكتبة الرسومات المتجهية SVG المطابقة للورقة
+    // ==========================================
+    const SVGS = {
+      // ميكروفون مكتبي (السؤال 1A و 2A)
+      microphone: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <ellipse cx="60" cy="94" rx="28" ry="8" fill="#64748B"/>
+          <path d="M36 92 C36 82, 84 82, 84 92 Z" fill="#94A3B8"/>
+          <path d="M60 85 C60 62, 74 46, 94 24" stroke="#475569" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <g transform="translate(94,24) rotate(45)">
+            <rect x="-6" y="-12" width="12" height="20" rx="6" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+            <line x1="-5" y1="-4" x2="5" y2="-4" stroke="#334155" stroke-width="1.5"/>
+          </g>
+        </svg>`,
+
+      // فأرة حاسوب (السؤال 1B و 2C)
+      mouse: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <path d="M22 86 Q45 96 65 82" stroke="#16A34A" stroke-width="2.5" fill="none"/>
+          <g transform="translate(60,54) rotate(-25)">
+            <rect x="-20" y="-32" width="40" height="64" rx="20" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+            <path d="M-20 -6 L20 -6" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="0" y1="-32" x2="0" y2="-6" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="-3" y="-23" width="6" height="11" rx="3" fill="#475569"/>
+            <path d="M-12 6 C-12 20, 12 20, 12 6" stroke="#CBD5E1" stroke-width="3" fill="none"/>
+          </g>
+        </svg>`,
+
+      // شاشة حاسوب (السؤال 1C و 3B)
+      monitor: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <circle cx="66" cy="54" r="38" fill="#FED7AA" opacity="0.55"/>
+          <rect x="20" y="18" width="80" height="56" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+          <rect x="25" y="23" width="70" height="44" rx="2" fill="#0EA5E9"/>
+          <path d="M25 52 Q55 38 95 48 L95 67 L25 67 Z" fill="#0284C7"/>
+          <path d="M28 45 Q60 55 92 38" stroke="#A3E635" stroke-width="2" fill="none"/>
+          <rect x="53" y="74" width="14" height="13" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+          <ellipse cx="60" cy="89" rx="22" ry="5" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+        </svg>`,
+
+      // ماسح ضوئي Scanner (السؤال 2B)
+      scanner: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <!-- القاعدة -->
+          <polygon points="24,78 78,66 102,78 48,92" fill="#CBD5E1" stroke="#475569" stroke-width="2.5"/>
+          <polygon points="24,78 48,92 48,98 24,84" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+          <polygon points="48,92 102,78 102,84 48,98" fill="#64748B" stroke="#475569" stroke-width="2"/>
+          <!-- الزجاج -->
+          <polygon points="32,77 76,68 94,77 50,87" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+          <!-- الغطاء المفتوح -->
+          <polygon points="48,22 92,16 102,78 78,66" fill="#F1F5F9" stroke="#475569" stroke-width="2.5"/>
+        </svg>`,
+
+      // سماعتان Speakers (السؤال 3A و 4A)
+      speakers: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <!-- السماعة اليسرى -->
+          <rect x="24" y="22" width="32" height="66" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
+          <rect x="29" y="28" width="22" height="32" rx="2" fill="#475569"/>
+          <circle cx="34" cy="74" r="3" fill="#64748B"/>
+          <circle cx="43" cy="74" r="3" fill="#64748B"/>
+          <!-- السماعة اليمنى -->
+          <rect x="62" y="22" width="32" height="66" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
+          <rect x="67" y="28" width="22" height="32" rx="2" fill="#475569"/>
+          <circle cx="72" cy="74" r="3" fill="#64748B"/>
+          <circle cx="84" cy="75" r="5.5" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+        </svg>`,
+
+      // كاميرا رقمية Digital Camera (السؤال 3C والجزء B)
+      camera: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <rect x="34" y="22" width="16" height="6" rx="2" fill="#94A3B8"/>
+          <rect x="24" y="28" width="72" height="54" rx="10" fill="#CBD5E1" stroke="#475569" stroke-width="2.5"/>
+          <rect x="24" y="34" width="72" height="42" fill="#E2E8F0"/>
+          <!-- العدسة -->
+          <circle cx="66" cy="55" r="20" fill="#94A3B8" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="66" cy="55" r="14" fill="#1E293B"/>
+          <circle cx="66" cy="55" r="8" fill="#0F172A"/>
+          <circle cx="62" cy="51" r="3" fill="#38BDF8" opacity="0.8"/>
+          <!-- الفلاش والخطوط -->
+          <rect x="32" y="37" width="10" height="6" rx="1.5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="33" y1="50" x2="33" y2="70" stroke="#64748B" stroke-width="2.5"/>
+          <line x1="38" y1="50" x2="38" y2="70" stroke="#64748B" stroke-width="2.5"/>
+          <line x1="43" y1="50" x2="43" y2="70" stroke="#64748B" stroke-width="2.5"/>
+        </svg>`,
+
+      // طابعة Printer (السؤال 4B)
+      printer: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <!-- الورقة العلوية -->
+          <polygon points="44,18 82,14 86,44 48,48" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+          <!-- جسم الطابعة -->
+          <rect x="22" y="42" width="76" height="36" rx="6" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="28" y="48" width="64" height="12" rx="2" fill="#334155"/>
+          <!-- شاشة صغيرة خضراء -->
+          <rect x="34" y="51" width="14" height="6" rx="1" fill="#A3E635"/>
+          <!-- درج الورق السفلي -->
+          <polygon points="34,74 86,74 94,92 26,92" fill="#1E293B"/>
+          <polygon points="40,74 80,74 84,86 36,86" fill="#F8FAFC"/>
+        </svg>`,
+
+      // مشغل أقراص CD/DVD Drive (السؤال 4C)
+      cdDrive: `
+        <svg viewBox="0 0 120 110" class="w-28 h-24 mx-auto">
+          <polygon points="36,20 88,26 84,88 30,80" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
+          <polygon points="30,80 84,88 84,95 30,87" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+          <!-- القرص المدمج -->
+          <circle cx="60" cy="52" r="22" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+          <circle cx="60" cy="52" r="6" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+          <!-- إبرة القراءة -->
+          <polygon points="38,72 56,56 60,60 42,76" fill="#38BDF8"/>
+        </svg>`,
+
+      // مؤشر السهم العادي للاختيار (السؤال 5A و 6A)
+      cursorArrow: `
+        <svg viewBox="0 0 110 110" class="w-24 h-24 mx-auto">
+          <circle cx="55" cy="55" r="44" fill="#F0FDF4" stroke="#86EFAC" stroke-width="3"/>
+          <polygon points="42,28 42,76 54,64 64,84 72,80 62,60 78,60" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>`,
+
+      // مؤشر الكتابة I-Beam (السؤال 5B و 6B)
+      cursorIBeam: `
+        <svg viewBox="0 0 110 110" class="w-24 h-24 mx-auto">
+          <circle cx="55" cy="55" r="44" fill="#F0FDF4" stroke="#86EFAC" stroke-width="3"/>
+          <path d="M43 34 H67 M55 34 V76 M43 76 H67" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+
+      // مؤشر اليد للاختيار والروابط (السؤال 5C و 6C والجزء A)
+      cursorHand: `
+        <svg viewBox="0 0 110 110" class="w-24 h-24 mx-auto">
+          <circle cx="55" cy="55" r="44" fill="#F0FDF4" stroke="#86EFAC" stroke-width="3"/>
+          <path d="M48 28 C48 24, 54 24, 54 28 V48 H58 C61 48, 63 50, 63 53 V50 C66 50, 68 52, 68 55 V53 C71 53, 73 55, 73 58 V70 C73 78, 67 83, 58 83 H48 C41 83, 37 77, 35 69 L32 58 C31 54, 36 52, 39 55 L44 61 V28 Z"
+            fill="#FFFFFF" stroke="#0F172A" stroke-width="3.2" stroke-linejoin="round"/>
+        </svg>`,
+
+      // مؤشر التحريك 4 أسهم (الجزء A)
+      cursorMove: `
+        <svg viewBox="0 0 110 110" class="w-24 h-24 mx-auto">
+          <circle cx="55" cy="55" r="44" fill="#F0FDF4" stroke="#86EFAC" stroke-width="3"/>
+          <!-- أسهم أربعة -->
+          <path d="M55 24 L46 34 H52 V52 H34 V46 L24 55 L34 64 V58 H52 V76 H46 L55 86 L64 76 H58 V58 H76 V64 L86 55 L76 46 V52 H58 V34 H64 Z"
+            fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+        </svg>`,
+
+      // سماعات الرأس Headphones (العمود B)
+      headphones: `
+        <svg viewBox="0 0 120 110" class="w-24 h-20 mx-auto">
+          <path d="M30 62 C30 30, 90 30, 90 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M34 58 C34 34, 86 34, 86 58" stroke="#64748B" stroke-width="3" fill="none"/>
+          <rect x="20" y="54" width="16" height="30" rx="8" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+          <rect x="84" y="54" width="16" height="30" rx="8" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+          <rect x="33" y="57" width="5" height="24" rx="2" fill="#94A3B8"/>
+          <rect x="82" y="57" width="5" height="24" rx="2" fill="#94A3B8"/>
+        </svg>`,
+
+      // لوحة المفاتيح Keyboard (العمود B)
+      keyboard: `
+        <svg viewBox="0 0 140 100" class="w-28 h-20 mx-auto">
+          <polygon points="16,32 124,32 134,76 6,76" fill="#CBD5E1" stroke="#475569" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="18" y="38" width="104" height="8" rx="2" fill="#64748B"/>
+          <rect x="15" y="49" width="110" height="8" rx="2" fill="#64748B"/>
+          <rect x="12" y="60" width="22" height="9" rx="2" fill="#475569"/>
+          <rect x="38" y="60" width="64" height="9" rx="2" fill="#475569"/>
+          <rect x="106" y="60" width="22" height="9" rx="2" fill="#475569"/>
+        </svg>`,
+
+      // مؤشر الانتظار Wait Cursor (العمود B)
+      waitCursor: `
+        <svg viewBox="0 0 110 110" class="w-24 h-20 mx-auto">
+          <circle cx="55" cy="55" r="40" fill="#F0FDF4" stroke="#86EFAC" stroke-width="3"/>
+          <!-- حلقة الانتظار الزرقاء -->
+          <circle cx="55" cy="55" r="22" fill="none" stroke="#BAE6FD" stroke-width="7"/>
+          <path d="M55 33 A22 22 0 1 1 34 62" fill="none" stroke="#0284C7" stroke-width="7" stroke-linecap="round"/>
+        </svg>`,
+
+      // شريط التكبير والتصغير 100% في برنامج الدفتر (العمود B)
+      zoomBar: `
+        <svg viewBox="0 0 160 90" class="w-32 h-20 mx-auto">
+          <rect x="6" y="24" width="148" height="42" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+          <text x="14" y="51" font-family="Arial" font-weight="bold" font-size="16" fill="#0F172A">100%</text>
+          <!-- علامة ناقص -->
+          <circle cx="68" cy="45" r="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="63" y1="45" x2="73" y2="45" stroke="#0F172A" stroke-width="2.5"/>
+          <!-- خط المنزلق -->
+          <line x1="82" y1="45" x2="128" y2="45" stroke="#94A3B8" stroke-width="3"/>
+          <rect x="102" y="37" width="6" height="16" rx="2" fill="#0284C7"/>
+          <!-- علامة زائد -->
+          <circle cx="142" cy="45" r="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="137" y1="45" x2="147" y2="45" stroke="#0F172A" stroke-width="2.5"/>
+          <line x1="142" y1="40" x2="142" y2="50" stroke="#0F172A" stroke-width="2.5"/>
+        </svg>`,
+
+      // اللوحة الأم Motherboard (الجزء B - صورة 1)
+      motherboard: `
+        <svg viewBox="0 0 120 110" class="w-24 h-24 mx-auto">
+          <circle cx="60" cy="55" r="42" fill="none" stroke="#FDBA74" stroke-width="2" stroke-dasharray="4 4"/>
+          <polygon points="32,26 84,18 98,74 44,88" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+          <!-- المعالج والمقابس -->
+          <rect x="46" y="34" width="22" height="22" rx="2" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.5"/>
+          <line x1="74" y1="28" x2="82" y2="56" stroke="#38BDF8" stroke-width="3"/>
+          <line x1="80" y1="26" x2="88" y2="54" stroke="#38BDF8" stroke-width="3"/>
+          <rect x="48" y="64" width="26" height="10" fill="#0369A1"/>
+        </svg>`,
+
+      // شرائح الذاكرة RAM (الجزء B - صورة 2)
+      ram: `
+        <svg viewBox="0 0 120 110" class="w-24 h-24 mx-auto">
+          <circle cx="60" cy="55" r="42" fill="none" stroke="#FDBA74" stroke-width="2" stroke-dasharray="4 4"/>
+          <g transform="translate(60,55) rotate(-38)">
+            <rect x="-38" y="-12" width="76" height="22" rx="2" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+            <!-- رقائق الذاكرة -->
+            <rect x="-30" y="-7" width="12" height="11" fill="#0F172A"/>
+            <rect x="-14" y="-7" width="12" height="11" fill="#0F172A"/>
+            <rect x="2" y="-7" width="12" height="11" fill="#0F172A"/>
+            <rect x="18" y="-7" width="12" height="11" fill="#0F172A"/>
+            <!-- الأسنان الذهبية -->
+            <line x1="-34" y1="10" x2="34" y2="10" stroke="#FACC15" stroke-width="3" stroke-dasharray="3 2"/>
+          </g>
+        </svg>`,
+
+      // وحدة النظام System Unit (الجزء B - صورة 3)
+      systemUnit: `
+        <svg viewBox="0 0 120 110" class="w-24 h-24 mx-auto">
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#86EFAC" stroke-width="2.5"/>
+          <polygon points="44,18 76,14 82,84 48,92" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5"/>
+          <polygon points="36,24 44,18 48,92 38,84" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+          <!-- محرك الأقراص -->
+          <rect x="50" y="28" width="22" height="6" rx="1" fill="#94A3B8"/>
+          <polygon points="44,36 78,34 82,42 40,44" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+          <!-- أزرار ومنافذ -->
+          <circle cx="62" cy="64" r="4" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>
+          <rect x="54" y="74" width="14" height="5" rx="1" fill="#475569"/>
+        </svg>`,
+
+      // بطاقات نصية للأسئلة 7 و 8
+      cardSounds: `
+        <div class="flex flex-col items-center justify-center py-2">
+          <span class="text-3xl mb-1">🔊</span>
+          <span class="opt-label text-xl sm:text-2xl font-black text-slate-800">الأصوات</span>
+        </div>`,
+      cardVideo: `
+        <div class="flex flex-col items-center justify-center py-2">
+          <span class="text-3xl mb-1">🎬</span>
+          <span class="opt-label text-xl sm:text-2xl font-black text-slate-800">الفيديو</span>
+        </div>`,
+      cardImages: `
+        <div class="flex flex-col items-center justify-center py-2">
+          <span class="text-3xl mb-1">🖼️</span>
+          <span class="opt-label text-xl sm:text-2xl font-black text-slate-800">الصور</span>
+        </div>`,
+      cardTexts: `
+        <div class="flex flex-col items-center justify-center py-2">
+          <span class="text-3xl mb-1">📄</span>
+          <span class="opt-label text-xl sm:text-2xl font-black text-slate-800">النصوص</span>
+        </div>`
+    };
+
+    // ==========================================
+    // 2. بيانات الأسئلة المطابقة تماماً لورقة العمل
+    // ==========================================
+    const mcqQuestions = [
+      {
+        id: 1,
+        question: "من الأجهزة الملحقة للحاسوب:",
+        options: [
+          { key: "A", label: "الميكروفون", svg: SVGS.microphone },
+          { key: "B", label: "الفأرة", svg: SVGS.mouse },
+          { key: "C", label: "الشاشة", svg: SVGS.monitor }
+        ],
+        correct: "A",
+        explanation: "ممتاز! الميكروفون من الأجهزة الملحقة للحاسوب، بينما الفأرة والشاشة من الأجهزة الرئيسة."
+      },
+      {
+        id: 2,
+        question: "من الأجهزة الرئيسة للحاسوب:",
+        options: [
+          { key: "A", label: "الميكروفون", svg: SVGS.microphone },
+          { key: "B", label: "الماسح الضوئي", svg: SVGS.scanner },
+          { key: "C", label: "الفأرة", svg: SVGS.mouse }
+        ],
+        correct: "C",
+        explanation: "أحسنت! الفأرة (Mouse) من الأجهزة الرئيسة الأساسية لتشغيل الحاسوب."
+      },
+      {
+        id: 3,
+        question: "الجهاز الذي يمكننا من الاستماع إلى الملفات الصوتية:",
+        options: [
+          { key: "A", label: "السماعات", svg: SVGS.speakers },
+          { key: "B", label: "الشاشة", svg: SVGS.monitor },
+          { key: "C", label: "الكاميرا الرقمية", svg: SVGS.camera }
+        ],
+        correct: "A",
+        explanation: "رائع! السماعات (Speakers) تخرج الصوت وتمكننا من الاستماع للملفات الصوتية."
+      },
+      {
+        id: 4,
+        question: "الجهاز الذي يقوم بطباعة صفحة:",
+        options: [
+          { key: "A", label: "السماعات", svg: SVGS.speakers },
+          { key: "B", label: "الطابعة", svg: SVGS.printer },
+          { key: "C", label: "مشغل الأقراص", svg: SVGS.cdDrive }
+        ],
+        correct: "B",
+        explanation: "إجابة صحيحة! الطابعة (Printer) هي الجهاز المسؤول عن طباعة الصفحات على الورق."
+      },
+      {
+        id: 5,
+        question: "من أشكال مؤشر الفأرة ويستخدم للاختيار:",
+        options: [
+          { key: "A", label: "مؤشر السهم العادي", svg: SVGS.cursorArrow },
+          { key: "B", label: "مؤشر الكتابة", svg: SVGS.cursorIBeam },
+          { key: "C", label: "مؤشر اليد", svg: SVGS.cursorHand }
+        ],
+        correct: "A",
+        explanation: "بطل! مؤشر السهم العادي (A) هو الشكل الافتراضي الذي نستخدمه للاختيار والنقر."
+      },
+      {
+        id: 6,
+        question: "من أشكال مؤشر الفأرة ويستخدم للكتابة:",
+        options: [
+          { key: "A", label: "مؤشر السهم العادي", svg: SVGS.cursorArrow },
+          { key: "B", label: "مؤشر الكتابة", svg: SVGS.cursorIBeam },
+          { key: "C", label: "مؤشر اليد", svg: SVGS.cursorHand }
+        ],
+        correct: "B",
+        explanation: "ممتاز! المؤشر الذي يشبه حرف (I) يظهر عند التمرير فوق منطقة الكتابة."
+      },
+      {
+        id: 7,
+        question: "تستخدم الطابعة في طباعة:",
+        options: [
+          { key: "A", label: "الأصوات", svg: SVGS.cardSounds },
+          { key: "B", label: "الفيديو", svg: SVGS.cardVideo },
+          { key: "C", label: "الصور", svg: SVGS.cardImages }
+        ],
+        correct: "C",
+        explanation: "صحيح! الطابعة تطبع الصور والمستندات الورقية، ولا يمكنها طباعة الصوت أو الفيديو."
+      },
+      {
+        id: 8,
+        question: "تستخدم الطابعة في طباعة:",
+        options: [
+          { key: "A", label: "الأصوات", svg: SVGS.cardSounds },
+          { key: "B", label: "النصوص", svg: SVGS.cardTexts },
+          { key: "C", label: "الفيديو", svg: SVGS.cardVideo }
+        ],
+        correct: "B",
+        explanation: "أحسنت يا بطل! الطابعة تستخدم في طباعة النصوص والصور على الورق."
+      }
+    ];
+
+    // بيانات المرحلة الثانية: التوصيل (العمود A بالعمود B)
+    const matchItemsA = [
+      { id: "m1", text: "جهاز يستخدم للاستماع إلى الملفات الصوتية", targetImg: "img_headphones" },
+      { id: "m2", text: "جهاز يستخدم لكتابة نص", targetImg: "img_keyboard" },
+      { id: "m3", text: "مؤشر الانتظار", targetImg: "img_wait" },
+      { id: "m4", text: "لجعل الصفحة تبدو أكبر أو أصغر في برنامج الدفتر", targetImg: "img_zoom" }
+    ];
+
+    // ترتيب الصور في العمود B مطابق لورقة العمل
+    const matchItemsB = [
+      { id: "img_keyboard", label: "لوحة المفاتيح", svg: SVGS.keyboard },
+      { id: "img_headphones", label: "سماعات الرأس", svg: SVGS.headphones },
+      { id: "img_zoom", label: "أداة التكبير والتصغير", svg: SVGS.zoomBar },
+      { id: "img_wait", label: "مؤشر الانتظار", svg: SVGS.waitCursor }
+    ];
+
+    // بيانات المرحلة الثالثة - الجزء A
+    const partAData = {
+      a1: {
+        correct: "move",
+        options: [
+          { id: "move", label: "مؤشر التحريك", svg: SVGS.cursorMove },
+          { id: "hand", label: "مؤشر اليد", svg: SVGS.cursorHand }
+        ]
+      },
+      a2: {
+        correct: "hand",
+        options: [
+          { id: "move", label: "مؤشر التحريك", svg: SVGS.cursorMove },
+          { id: "hand", label: "مؤشر اليد", svg: SVGS.cursorHand }
+        ]
+      }
+    };
+
+    // بيانات المرحلة الثالثة - الجزء B (البطاقات المرقمة 1-4 والصور)
+    const partBCardsData = [
+      { num: 1, title: "الكاميرا الرقمية" },
+      { num: 2, title: "وحدة النظام" },
+      { num: 3, title: "شرائح الذاكرة" },
+      { num: 4, title: "اللوحة الأم" }
+    ];
+
+    // ترتيب الصور في الجزء B مطابق لورقة العمل (من اليمين لليسار/أعلى لأسفل)
+    const partBImagesData = [
+      { id: "p_mb", correctNum: 4, name: "اللوحة الأم", svg: SVGS.motherboard },
+      { id: "p_ram", correctNum: 3, name: "شرائح الذاكرة", svg: SVGS.ram },
+      { id: "p_sys", correctNum: 2, name: "وحدة النظام", svg: SVGS.systemUnit },
+      { id: "p_cam", correctNum: 1, name: "الكاميرا الرقمية", svg: SVGS.camera }
+    ];
+
+    // ==========================================
+    // 3. حالة التطبيق (State)
+    // ==========================================
+    let state = {
+      soundEnabled: true,
+      largeText: false,
+      currentStage: 1,
+      currentMcqIndex: 0,
+      mcqAnswers: {},       // { 1: "A", ... }
+      selectedMatchA: null, // "m1"
+      matchedPairs: {},     // { "m1": "img_headphones" }
+      partAAnswers: { a1: null, a2: null },
+      selectedPartBNum: null,
+      partBMatched: {}      // { "p_mb": 4 }
+    };
+
+    // ==========================================
+    // 4. المؤثرات الصوتية (Web Audio API) وقراءة النصوص
+    // ==========================================
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);       // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'wrong') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.linearRampToValueAtTime(200, now + 0.25);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.12);
+            g.gain.setValueAtTime(0.22, now + idx * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.4);
+            o.start(now + idx * 0.12);
+            o.stop(now + idx * 0.12 + 0.4);
+          });
+        }
+      } catch (e) {
+        // تجاهل أي قيود صوتية في المتصفح
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentMcq() {
+      const q = mcqQuestions[state.currentMcqIndex];
+      const text = `${q.question} الخيار A: ${q.options[0].label}. الخيار B: ${q.options[1].label}. الخيار C: ${q.options[2].label}.`;
+      speakText(text);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('toggleSoundBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function toggleFontSize() {
+      state.largeText = !state.largeText;
+      document.body.classList.toggle('large-text', state.largeText);
+      playTone('click');
+    }
+
+    // ==========================================
+    // 5. التنقل وإدارة المراحل
+    // ==========================================
+    function startQuiz() {
+      playTone('click');
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      switchStage(1);
+      renderAll();
+    }
+
+    function switchStage(stageNum) {
+      playTone('click');
+      state.currentStage = stageNum;
+
+      [1, 2, 3].forEach(num => {
+        const sec = document.getElementById(`stage${num}Section`);
+        const tab = document.getElementById(`tabStage${num}`);
+        if (num === stageNum) {
+          sec.classList.remove('hidden');
+          tab.className = "py-2.5 px-2 sm:px-4 rounded-xl font-extrabold text-xs sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1.5 bg-qatar-maroon text-white shadow";
+        } else {
+          sec.classList.add('hidden');
+          tab.className = "py-2.5 px-2 sm:px-4 rounded-xl font-extrabold text-xs sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1.5 bg-slate-50 text-slate-600 hover:bg-slate-100";
+        }
+      });
+
+      if (stageNum === 1) renderMcq();
+      if (stageNum === 2) renderMatching();
+      if (stageNum === 3) renderStage3();
+    }
+
+    // ==========================================
+    // 6. منطق المرحلة الأولى (الاختيار من متعدد)
+    // ==========================================
+    function renderMcq() {
+      // تحديث أزرار أرقام الأسئلة
+      const dotsContainer = document.getElementById('mcqDotsContainer');
+      dotsContainer.innerHTML = mcqQuestions.map((q, idx) => {
+        const ans = state.mcqAnswers[q.id];
+        const isCurrent = idx === state.currentMcqIndex;
+        let btnClass = "w-9 h-9 rounded-xl font-black text-sm transition flex items-center justify-center border-2 ";
+        if (ans === q.correct) {
+          btnClass += "bg-emerald-500 text-white border-emerald-600";
+        } else if (ans) {
+          btnClass += "bg-amber-400 text-slate-900 border-amber-500";
+        } else {
+          btnClass += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        }
+        if (isCurrent) btnClass += " ring-2 ring-offset-2 ring-sky-500 scale-110";
+
+        return `<button onclick="jumpToMcq(${idx})" class="${btnClass}">${q.id}</button>`;
+      }).join('');
+
+      const q = mcqQuestions[state.currentMcqIndex];
+      document.getElementById('mcqNumberBadge').textContent = q.id;
+      document.getElementById('mcqQuestionText').textContent = q.question;
+
+      const userAns = state.mcqAnswers[q.id];
+      const grid = document.getElementById('mcqOptionsGrid');
+
+      grid.innerHTML = q.options.map(opt => {
+        const isSelected = userAns === opt.key;
+        const isCorrect = opt.key === q.correct;
+
+        let cardStyle = "option-card bg-slate-50 border-3 border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer relative ";
+        let badgeStyle = "w-11 h-11 rounded-xl border-2 font-black text-lg flex items-center justify-center mt-3 transition ";
+
+        if (userAns) {
+          if (isCorrect) {
+            cardStyle = "option-card bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 flex flex-col items-center justify-between relative shadow-md ";
+            badgeStyle += "bg-emerald-500 text-white border-emerald-600";
+          } else if (isSelected && !isCorrect) {
+            cardStyle = "option-card bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 flex flex-col items-center justify-between relative animate-shake ";
+            badgeStyle += "bg-rose-500 text-white border-rose-600";
+          } else {
+            cardStyle += "opacity-65 border-2 ";
+            badgeStyle += "bg-white text-slate-500 border-slate-300";
+          }
+        } else {
+          cardStyle += "border-2 hover:border-sky-400 hover:bg-sky-50/40 ";
+          badgeStyle += "bg-white text-slate-700 border-slate-300";
+        }
+
+        const statusMark = userAns
+          ? (isCorrect ? `<span class="absolute top-3 left-3 bg-emerald-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-black shadow">✔</span>`
+            : (isSelected ? `<span class="absolute top-3 left-3 bg-rose-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-black shadow">✖</span>` : ''))
+          : '';
+
+        return `
+          <button onclick="selectMcqOption('${opt.key}')" class="${cardStyle}">
+            ${statusMark}
+            <div class="w-full py-2 flex items-center justify-center bg-white rounded-xl border border-slate-100 shadow-sm">
+              ${opt.svg}
+            </div>
+            <div class="mt-3 text-center">
+              <span class="opt-label block font-extrabold text-slate-700 text-base">${opt.label}</span>
+              <div class="${badgeStyle} mx-auto">${opt.key}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // صندوق التغذية الراجعة
+      const fbBox = document.getElementById('mcqFeedbackBox');
+      if (userAns) {
+        const isRight = userAns === q.correct;
+        fbBox.classList.remove('hidden');
+        if (isRight) {
+          fbBox.className = "mt-6 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 font-bold flex items-center justify-between gap-3 animate-pop";
+          fbBox.innerHTML = `<div class="flex items-center gap-2.5"><span class="text-2xl">🌟</span><span>${q.explanation}</span></div>`;
+        } else {
+          fbBox.className = "mt-6 p-4 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-900 font-bold flex flex-wrap items-center justify-between gap-3 animate-pop";
+          fbBox.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">💡</span>
+              <span>حاول مرة أخرى يا بطل! الإجابة الصحيحة موضحة باللون الأخضر (${q.correct}).</span>
+            </div>
+            <button onclick="retryMcq(${q.id})" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-extrabold">إعادة السؤال</button>
+          `;
+        }
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      // أزرار التنقل
+      document.getElementById('prevMcqBtn').disabled = state.currentMcqIndex === 0;
+      const nextBtn = document.getElementById('nextMcqBtn');
+      if (state.currentMcqIndex === mcqQuestions.length - 1) {
+        nextBtn.textContent = "الانتقال للمرحلة 2 (التوصيل) ←";
+        nextBtn.onclick = () => switchStage(2);
+      } else {
+        nextBtn.textContent = "السؤال التالي ←";
+        nextBtn.onclick = () => navigateMcq(1);
+      }
+    }
+
+    function selectMcqOption(key) {
+      const q = mcqQuestions[state.currentMcqIndex];
+      // السماح بالتصحيح إذا أخطأ أو تسجيل الإجابة لأول مرة
+      if (state.mcqAnswers[q.id] === q.correct) return;
+
+      state.mcqAnswers[q.id] = key;
+      if (key === q.correct) {
+        playTone('correct');
+      } else {
+        playTone('wrong');
+      }
+      updateScoreAndProgress();
+      renderMcq();
+    }
+
+    function retryMcq(qId) {
+      delete state.mcqAnswers[qId];
+      playTone('click');
+      updateScoreAndProgress();
+      renderMcq();
+    }
+
+    function navigateMcq(dir) {
+      const nextIdx = state.currentMcqIndex + dir;
+      if (nextIdx >= 0 && nextIdx < mcqQuestions.length) {
+        state.currentMcqIndex = nextIdx;
+        playTone('click');
+        renderMcq();
+      }
+    }
+
+    function jumpToMcq(idx) {
+      state.currentMcqIndex = idx;
+      playTone('click');
+      renderMcq();
+    }
+
+    // ==========================================
+    // 7. منطق المرحلة الثانية (التوصيل التفاعلي)
+    // ==========================================
+    function renderMatching() {
+      const colA = document.getElementById('matchColA');
+      const colB = document.getElementById('matchColB');
+
+      const pairColors = [
+        { bg: 'bg-emerald-50', border: 'border-emerald-500', badge: 'bg-emerald-600 text-white', num: '1' },
+        { bg: 'bg-sky-50', border: 'border-sky-500', badge: 'bg-sky-600 text-white', num: '2' },
+        { bg: 'bg-purple-50', border: 'border-purple-500', badge: 'bg-purple-600 text-white', num: '3' },
+        { bg: 'bg-amber-50', border: 'border-amber-500', badge: 'bg-amber-600 text-white', num: '4' }
+      ];
+
+      colA.innerHTML = matchItemsA.map((item, idx) => {
+        const isMatched = Boolean(state.matchedPairs[item.id]);
+        const isSelected = state.selectedMatchA === item.id;
+        const color = pairColors[idx];
+
+        let cls = "w-full text-right p-4 rounded-2xl border-2 font-extrabold transition flex items-center justify-between gap-3 ";
+        if (isMatched) {
+          cls += `${color.bg} ${color.border} text-slate-800 shadow-sm`;
+        } else if (isSelected) {
+          cls += "selected-glow text-sky-900 shadow-md";
+        } else {
+          cls += "bg-slate-50 border-slate-200 hover:border-sky-400 hover:bg-white text-slate-700 cursor-pointer";
+        }
+
+        return `
+          <button onclick="selectMatchA('${item.id}')" class="${cls}">
+            <span class="opt-label text-base sm:text-lg leading-snug">${item.text}</span>
+            ${isMatched
+              ? `<span class="${color.badge} w-8 h-8 rounded-full flex items-center justify-center font-black shrink-0">✔</span>`
+              : `<span class="w-7 h-7 rounded-full border-2 border-slate-300 bg-white shrink-0"></span>`
+            }
+          </button>
+        `;
+      }).join('');
+
+      colB.innerHTML = matchItemsB.map(imgItem => {
+        // البحث إذا كانت الصورة موصلة بعنصر من A
+        const matchedAId = Object.keys(state.matchedPairs).find(k => state.matchedPairs[k] === imgItem.id);
+        const aIdx = matchItemsA.findIndex(x => x.id === matchedAId);
+        const color = aIdx >= 0 ? pairColors[aIdx] : null;
+
+        let cls = "p-3 rounded-2xl border-2 transition flex flex-col items-center justify-center relative ";
+        if (color) {
+          cls += `${color.bg} ${color.border} shadow-sm`;
+        } else if (state.selectedMatchA) {
+          cls += "bg-white border-sky-300 hover:border-sky-600 hover:bg-sky-50 cursor-pointer shadow-sm";
+        } else {
+          cls += "bg-slate-50 border-slate-200 hover:border-slate-300 cursor-pointer";
+        }
+
+        return `
+          <button onclick="selectMatchB('${imgItem.id}')" class="${cls}">
+            ${color ? `<span class="absolute top-2 left-2 ${color.badge} px-2 py-0.5 rounded-full text-xs font-black">تم التوصيل ✔</span>` : ''}
+            <div class="py-2">${imgItem.svg}</div>
+            <span class="text-xs font-extrabold text-slate-600 mt-1">${imgItem.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMatchA(id) {
+      if (state.matchedPairs[id]) return;
+      playTone('click');
+      state.selectedMatchA = (state.selectedMatchA === id) ? null : id;
+      renderMatching();
+    }
+
+    function selectMatchB(imgId) {
+      // إذا كانت الصورة موصلة مسبقاً لا نفعل شيئاً
+      const alreadyUsed = Object.values(state.matchedPairs).includes(imgId);
+      if (alreadyUsed) return;
+
+      const fb = document.getElementById('matchFeedbackBox');
+      if (!state.selectedMatchA) {
+        fb.classList.remove('hidden');
+        fb.className = "mb-5 p-3 rounded-2xl border-2 border-sky-200 bg-sky-50 text-sky-800 font-bold text-center animate-pop";
+        fb.textContent = "👆 اختر أولاً عبارة من العمود (A) على اليمين ثم اضغط على الصورة المناسبة!";
+        playTone('click');
+        return;
+      }
+
+      const itemA = matchItemsA.find(x => x.id === state.selectedMatchA);
+      if (itemA.targetImg === imgId) {
+        state.matchedPairs[itemA.id] = imgId;
+        state.selectedMatchA = null;
+        playTone('correct');
+        fb.classList.remove('hidden');
+        fb.className = "mb-5 p-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-800 font-bold text-center animate-pop";
+        fb.textContent = "🌟 أحسنت! توصيل صحيح ورائع!";
+        updateScoreAndProgress();
+      } else {
+        playTone('wrong');
+        fb.classList.remove('hidden');
+        fb.className = "mb-5 p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-900 font-bold text-center animate-shake";
+        fb.textContent = "💡 ليست هذه الصورة المطابقة، فكر جيداً وحاول مرة أخرى!";
+      }
+      renderMatching();
+    }
+
+    // ==========================================
+    // 8. منطق المرحلة الثالثة (الجزء A والجزء B)
+    // ==========================================
+    function renderStage3() {
+      // رسم الجزء A1 و A2
+      ['a1', 'a2'].forEach(qKey => {
+        const container = document.getElementById(`part${qKey.toUpperCase()}Options`);
+        const fb = document.getElementById(`part${qKey.toUpperCase()}Feedback`);
+        const data = partAData[qKey];
+        const ans = state.partAAnswers[qKey];
+
+        container.innerHTML = data.options.map(opt => {
+          const isSelected = ans === opt.id;
+          const isCorrect = opt.id === data.correct;
+          let cls = "bg-white rounded-2xl p-3 border-2 transition flex flex-col items-center justify-center ";
+
+          if (ans === data.correct && isCorrect) {
+            cls += "border-emerald-500 bg-emerald-50 shadow";
+          } else if (isSelected && !isCorrect) {
+            cls += "border-rose-400 bg-rose-50 animate-shake";
+          } else {
+            cls += "border-slate-200 hover:border-sky-400 cursor-pointer";
+          }
+
+          return `
+            <button onclick="answerPartA('${qKey}', '${opt.id}')" class="${cls}">
+              ${opt.svg}
+              <div class="mt-2 w-8 h-8 rounded-lg border-2 ${ans === data.correct && isCorrect ? 'bg-emerald-500 border-emerald-600 text-white' : 'border-slate-300 bg-slate-50'} flex items-center justify-center font-black">
+                ${ans === data.correct && isCorrect ? '✔' : ''}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        if (ans === data.correct) {
+          fb.classList.remove('hidden');
+          fb.className = "mt-3 p-2.5 rounded-xl bg-emerald-100 text-emerald-900 text-sm font-extrabold text-center";
+          fb.textContent = "🌟 إجابة صحيحة!";
+        } else if (ans) {
+          fb.classList.remove('hidden');
+          fb.className = "mt-3 p-2.5 rounded-xl bg-amber-100 text-amber-900 text-sm font-extrabold text-center";
+          fb.textContent = "💡 حاول اختيار المؤشر الآخر!";
+        } else {
+          fb.classList.add('hidden');
+        }
+      });
+
+      // رسم الجزء B: البطاقات المرقمة
+      const cardsContainer = document.getElementById('partBCards');
+      cardsContainer.innerHTML = partBCardsData.map(card => {
+        const isUsed = Object.values(state.partBMatched).includes(card.num);
+        const isSelected = state.selectedPartBNum === card.num;
+
+        let cls = "p-3 rounded-2xl border-2 transition flex items-center gap-2.5 text-right ";
+        if (isUsed) {
+          cls += "bg-emerald-50 border-emerald-400 text-emerald-900 opacity-75";
+        } else if (isSelected) {
+          cls += "selected-glow text-sky-900 shadow-md";
+        } else {
+          cls += "bg-slate-50 border-slate-200 hover:border-sky-400 hover:bg-white cursor-pointer";
+        }
+
+        return `
+          <button onclick="selectPartBCard(${card.num})" class="${cls}">
+            <span class="w-9 h-9 rounded-full ${isUsed ? 'bg-emerald-600' : 'bg-qatar-maroon'} text-white font-black flex items-center justify-center shrink-0 shadow-sm">${card.num}</span>
+            <span class="font-extrabold text-sm sm:text-base">${card.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      // رسم الجزء B: الصور الأربعة
+      const imgsContainer = document.getElementById('partBImages');
+      imgsContainer.innerHTML = partBImagesData.map(img => {
+        const assignedNum = state.partBMatched[img.id];
+        let cls = "bg-slate-50 rounded-2xl p-3 border-2 transition flex flex-col items-center justify-between ";
+        if (assignedNum) {
+          cls += "border-emerald-500 bg-emerald-50 shadow-sm";
+        } else if (state.selectedPartBNum) {
+          cls += "border-sky-300 bg-white hover:border-sky-600 cursor-pointer shadow-sm";
+        } else {
+          cls += "border-slate-200 cursor-pointer";
+        }
+
+        return `
+          <button onclick="assignPartBImage('${img.id}')" class="${cls}">
+            <div class="w-full py-1 bg-white rounded-xl border border-slate-100">${img.svg}</div>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="w-10 h-10 rounded-full border-2 ${assignedNum ? 'bg-emerald-600 border-emerald-700 text-white' : 'bg-white border-slate-400 text-slate-400'} font-black text-lg flex items-center justify-center shadow-inner">
+                ${assignedNum ? assignedNum : '؟'}
+              </span>
+              ${assignedNum ? `<span class="text-xs font-black text-emerald-700">${img.name} ✔</span>` : `<span class="text-xs font-bold text-slate-500">اضغط لوضع الرقم</span>`}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function answerPartA(qKey, optId) {
+      if (state.partAAnswers[qKey] === partAData[qKey].correct) return;
+      state.partAAnswers[qKey] = optId;
+      if (optId === partAData[qKey].correct) {
+        playTone('correct');
+      } else {
+        playTone('wrong');
+      }
+      updateScoreAndProgress();
+      renderStage3();
+    }
+
+    function selectPartBCard(num) {
+      if (Object.values(state.partBMatched).includes(num)) return;
+      playTone('click');
+      state.selectedPartBNum = (state.selectedPartBNum === num) ? null : num;
+      renderStage3();
+    }
+
+    function assignPartBImage(imgId) {
+      if (state.partBMatched[imgId]) return;
+      const fb = document.getElementById('partBFeedback');
+
+      if (!state.selectedPartBNum) {
+        fb.classList.remove('hidden');
+        fb.className = "mb-4 p-3 rounded-2xl border-2 border-sky-200 bg-sky-50 text-sky-800 font-bold text-center animate-pop";
+        fb.textContent = "👆 اختر أولاً بطاقة اسم الجهاز المرقمة (1 أو 2 أو 3 أو 4) من الأعلى!";
+        playTone('click');
+        return;
+      }
+
+      const imgObj = partBImagesData.find(x => x.id === imgId);
+      if (imgObj.correctNum === state.selectedPartBNum) {
+        state.partBMatched[imgId] = state.selectedPartBNum;
+        state.selectedPartBNum = null;
+        playTone('correct');
+        fb.classList.remove('hidden');
+        fb.className = "mb-4 p-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 font-bold text-center animate-pop";
+        fb.textContent = `🌟 ممتاز! هذه صورة (${imgObj.name}) ورقمها (${imgObj.correctNum}).`;
+        updateScoreAndProgress();
+      } else {
+        playTone('wrong');
+        fb.classList.remove('hidden');
+        fb.className = "mb-4 p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-900 font-bold text-center animate-shake";
+        fb.textContent = "💡 هذا الرقم لا يطابق هذه الصورة، جرب صورة أخرى!";
+      }
+      renderStage3();
+    }
+
+    // ==========================================
+    // 9. حساب النقاط، التقدم، والشاشة النهائية
+    // ==========================================
+    function calculateScores() {
+      let s1 = 0;
+      mcqQuestions.forEach(q => {
+        if (state.mcqAnswers[q.id] === q.correct) s1++;
+      });
+
+      const s2 = Object.keys(state.matchedPairs).length;
+
+      let s3 = 0;
+      if (state.partAAnswers.a1 === partAData.a1.correct) s3++;
+      if (state.partAAnswers.a2 === partAData.a2.correct) s3++;
+      s3 += Object.keys(state.partBMatched).length;
+
+      return { s1, s2, s3, total: s1 + s2 + s3 };
+    }
+
+    function updateScoreAndProgress() {
+      const { s1, s2, s3, total } = calculateScores();
+      document.getElementById('scoreDisplay').textContent = total;
+      document.getElementById('badgeStage1').textContent = `${s1}/8`;
+      document.getElementById('badgeStage2').textContent = `${s2}/4`;
+      document.getElementById('badgeStage3').textContent = `${s3}/6`;
+
+      const percent = Math.round((total / 18) * 100);
+      document.getElementById('globalProgressBar').style.width = `${percent}%`;
+    }
+
+    function showFinalSummary() {
+      const { s1, s2, s3, total } = calculateScores();
+      const studentName = document.getElementById('studentNameInput').value.trim();
+
+      document.getElementById('quizContainer').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.remove('hidden');
+
+      document.getElementById('summaryTitle').textContent = studentName
+        ? `أحسنت يا بطل التكنولوجيا: ${studentName}!`
+        : "أحسنت يا بطل التكنولوجيا!";
+
+      document.getElementById('finalScoreText').textContent = total;
+      document.getElementById('sumStage1').textContent = `${s1} / 8`;
+      document.getElementById('sumStage2').textContent = `${s2} / 4`;
+      document.getElementById('sumStage3').textContent = `${s3} / 6`;
+
+      const starsCount = Math.max(1, Math.round((total / 18) * 5));
+      document.getElementById('finalStarsRow').textContent = '⭐'.repeat(starsCount);
+
+      let msg = "";
+      if (total === 18) {
+        msg = "علامة كاملة! أنت عبقري الحوسبة وتكنولوجيا المعلومات في مدرسة الرشاد النموذجية! 🎖️";
+        launchConfetti();
+        playTone('fanfare');
+      } else if (total >= 14) {
+        msg = "أداء رائع ومتميز جداً! بقيت لك خطوات بسيطة للوصول للعلامة الكاملة 🚀";
+        launchConfetti();
+        playTone('fanfare');
+      } else {
+        msg = "محاولة جميلة يا بطل! يمكنك مراجعة الأسئلة التي لم تكملها لتحصل على نجوم أكثر 💪";
+        playTone('correct');
+      }
+      document.getElementById('encouragementMsg').textContent = msg;
+    }
+
+    function reviewAnswers() {
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      switchStage(1);
+    }
+
+    function resetAllQuiz() {
+      state = {
+        soundEnabled: state.soundEnabled,
+        largeText: state.largeText,
+        currentStage: 1,
+        currentMcqIndex: 0,
+        mcqAnswers: {},
+        selectedMatchA: null,
+        matchedPairs: {},
+        partAAnswers: { a1: null, a2: null },
+        selectedPartBNum: null,
+        partBMatched: {}
+      };
+      updateScoreAndProgress();
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      switchStage(1);
+      renderAll();
+    }
+
+    function renderAll() {
+      renderMcq();
+      renderMatching();
+      renderStage3();
+      updateScoreAndProgress();
+    }
+
+    // قصاصات احتفالية ملونة
+    function launchConfetti() {
+      const colors = ['#8A1538', '#0284C7', '#16A34A', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    // تهيئة أولية
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
